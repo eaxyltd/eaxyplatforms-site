@@ -58,13 +58,87 @@
         .logo span { color: var(--primary); }
         .nav-btn { background: var(--primary); color: #fff; padding: 0.6rem 1.2rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
 
-        .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 5rem 5%; text-align: center; }
-        .badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; }
-        .hero h1 { font-size: 2.5rem; max-width: 800px; margin: 0 auto 1.2rem; line-height: 1.2; }
-        .hero p { font-size: 1.15rem; color: #cbd5e1; max-width: 700px; margin: 0 auto 2rem; }
+        /* === HERO SECTION WITH ANIMATED BACKGROUND & DARK OVERLAY === */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: #0f172a;
+            color: #fff;
+            padding: 5.5rem 5%;
+            text-align: center;
+        }
+        .hero-bg-slideshow {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0;
+            animation: heroKenBurns 24s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+        .hero-slide.slide-1 {
+            background-image: url("images/background1.png");
+            animation-delay: -2s;
+        }
+        .hero-slide.slide-2 {
+            background-image: url("images/background2.png");
+            animation-delay: -18s;
+        }
+        .hero-slide.slide-3 {
+            background-image: url("images/background3.png");
+            animation-delay: -10s;
+        }
+        /* Baƙin labule (Dark Overlay) don rage haske da fito da rubutu */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(
+                135deg,
+                rgba(15, 23, 42, 0.80) 0%,
+                rgba(15, 23, 42, 0.72) 50%,
+                rgba(30, 41, 59, 0.86) 100%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+        @keyframes heroKenBurns {
+            0% {
+                opacity: 0;
+                transform: scale(1) translate(0, 0);
+            }
+            8.33% {
+                opacity: 1;
+            }
+            33.33% {
+                opacity: 1;
+            }
+            41.67% {
+                opacity: 0;
+                transform: scale(1.10) translate(-1.5%, -1%);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.10) translate(-1.5%, -1%);
+            }
+        }
+
+        .badge { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; backdrop-filter: blur(4px); }
+        .hero h1 { font-size: 2.5rem; max-width: 800px; margin: 0 auto 1.2rem; line-height: 1.2; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
+        .hero p { font-size: 1.15rem; color: #e2e8f0; max-width: 700px; margin: 0 auto 2rem; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
         .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .btn-primary { background: var(--primary); color: #fff; padding: 0.9rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; }
-        .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.9rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+        .btn-primary { background: var(--primary); color: #fff; padding: 0.9rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; box-shadow: 0 4px 14px rgba(26, 115, 232, 0.35); transition: transform 0.2s ease, opacity 0.2s ease; }
+        .btn-primary:hover { transform: translateY(-2px); opacity: 0.95; }
+        .btn-secondary { background: rgba(15, 23, 42, 0.55); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 0.9rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 600; backdrop-filter: blur(6px); transition: background 0.2s ease, transform 0.2s ease; }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-2px); }
 
         /* === 3D ROTATING APP SHOWCASE === */
         .showcase-section {
@@ -254,6 +328,7 @@
         }
 
         @media (max-width: 768px) {
+            .hero { padding: 4rem 5%; }
             .hero h1 { font-size: 1.9rem; }
             .carousel-wrapper { height: 430px; }
             .carousel-slide { width: 240px; height: 410px; }
@@ -292,12 +367,21 @@
 </header>
 
 <section class="hero">
-    <div class="badge">🇳🇬 Nigeria Startup Act Labelled & ECOWAS Recognized</div>
-    <h1>Empowering Startups, Investors & Global Digital Commerce with UnitGlad</h1>
-    <p>Built by Eaxy Platforms Limited (Eaxy), UnitGlad is an all-in-one technology ecosystem verifying legitimate startups, connecting them with trusted investors, and enabling seamless online business globally.</p>
-    <div class="cta-group" id="download">
-        <a href="https://github.com/eaxyltd/eaxyplatforms-site/releases/latest/download/UnitGlad.apk" target="_blank" class="btn-primary">Download UnitGlad Android APK (124MB)</a>
-        <a href="mailto:unitglad@eaxyplatforms.site" class="btn-secondary">Contact Founder</a>
+    <div class="hero-bg-slideshow">
+        <div class="hero-slide slide-1"></div>
+        <div class="hero-slide slide-2"></div>
+        <div class="hero-slide slide-3"></div>
+        <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="badge">🇳🇬 Nigeria Startup Act Labelled & ECOWAS Recognized</div>
+        <h1>Empowering Startups, Investors & Global Digital Commerce with UnitGlad</h1>
+        <p>Built by Eaxy Platforms Limited (Eaxy), UnitGlad is an all-in-one technology ecosystem verifying legitimate startups, connecting them with trusted investors, and enabling seamless online business globally.</p>
+        <div class="cta-group" id="download">
+            <a href="https://github.com/eaxyltd/eaxyplatforms-site/releases/latest/download/UnitGlad.apk" target="_blank" class="btn-primary">Download UnitGlad Android APK (124MB)</a>
+            <a href="mailto:unitglad@eaxyplatforms.site" class="btn-secondary">Contact Founder</a>
+        </div>
     </div>
 </section>
 
