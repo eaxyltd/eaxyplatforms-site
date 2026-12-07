@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnitGlad From Eaxy Platforms Ltd </title>
+    <title>UnitGlad From Eaxy Platforms Ltd</title>
     <meta name="description" content="UnitGlad is a verified startup, investor discovery, and global online commerce ecosystem built by Eaxy Platforms Limited (Eaxy), founded by Abdullahi Bala (Tal'udiy / UnitGlad). Nigeria Startup Act Labelled & ECOWAS Recognized.">
     <meta name="keywords" content="UnitGlad, unitglad, Eaxy, eaxy, Eaxy Platforms, Eaxy Platforms Limited, eaxy platform limited, Eaxy Platformss, Abdullahi Bala, Abdullahi Bala Tal'udiy, Tal'udiy, Nigeria Startup Label, ECOWAS Startup">
     <meta name="author" content="Abdullahi Bala (Tal'udiy) - Eaxy Platforms Limited">
@@ -38,6 +38,7 @@
     <style>
         :root {
             --primary: #1a73e8;
+            --brand-purple: #7e22ce;
             --dark: #0f172a;
             --text: #334155;
             --light: #f8fafc;
@@ -57,6 +58,205 @@
         .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
         .btn-primary { background: var(--primary); color: #fff; padding: 0.9rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1rem; }
         .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 0.9rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+
+        /* === 3D ROTATING APP SHOWCASE === */
+        .showcase-section {
+            padding: 4.5rem 5%;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            overflow: hidden;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .showcase-pill {
+            display: inline-block;
+            background: rgba(126, 34, 206, 0.1);
+            color: var(--brand-purple);
+            padding: 0.3rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+        .showcase-section h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .showcase-subtitle {
+            max-width: 650px;
+            margin: 0 auto 2.2rem;
+            color: var(--text);
+        }
+        .carousel-wrapper {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 500px;
+            perspective: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+        }
+        .carousel-slide {
+            position: absolute;
+            width: 300px;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.65s ease;
+            cursor: pointer;
+        }
+        .slide-frame {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+            background: #0f172a;
+        }
+        .slide-frame img {
+            display: block;
+            max-width: 300px;
+            max-height: 480px;
+            width: auto;
+            height: auto;
+            pointer-events: none;
+        }
+        .slide-step {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 2;
+        }
+        .slide-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 2rem 1rem 0.9rem;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.84) 68%, rgba(15, 23, 42, 0) 100%);
+            text-align: left;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 2;
+        }
+        .carousel-slide.is-active .slide-overlay,
+        .carousel-slide.is-active .slide-step {
+            opacity: 1;
+        }
+        .slide-tag {
+            display: inline-block;
+            background: var(--brand-purple);
+            color: #ffffff;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+        .slide-overlay h3 {
+            color: #ffffff;
+            font-size: 0.98rem;
+            line-height: 1.25;
+            margin-bottom: 3px;
+        }
+        .slide-overlay p {
+            color: #e2e8f0;
+            font-size: 0.78rem;
+            line-height: 1.38;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 25;
+            background: #ffffff;
+            color: var(--dark);
+            border: 1px solid #e2e8f0;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+        }
+        .carousel-nav:hover {
+            background: var(--brand-purple);
+            color: #ffffff;
+            border-color: var(--brand-purple);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .carousel-prev { left: 10px; }
+        .carousel-next { right: 10px; }
+
+        .showcase-dots {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 1.6rem;
+            flex-wrap: wrap;
+        }
+        .showcase-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .showcase-dot.active {
+            width: 26px;
+            border-radius: 10px;
+            background: var(--brand-purple);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.9rem; }
+            .carousel-wrapper { height: 430px; }
+            .carousel-slide { width: 240px; height: 410px; }
+            .slide-frame img { max-width: 240px; max-height: 410px; }
+            .slide-overlay { padding: 1.6rem 0.85rem 0.75rem; }
+            .slide-overlay h3 { font-size: 0.9rem; }
+            .slide-overlay p { font-size: 0.73rem; }
+            .carousel-nav { width: 38px; height: 38px; font-size: 1.2rem; }
+        }
+        /* === END SHOWCASE === */
 
         .section { padding: 4.5rem 5%; max-width: 1100px; margin: 0 auto; }
         .section-title { text-align: center; margin-bottom: 3rem; }
@@ -88,10 +288,25 @@
     <div class="badge">🇳🇬 Nigeria Startup Act Labelled & ECOWAS Recognized</div>
     <h1>Empowering Startups, Investors & Global Digital Commerce with UnitGlad</h1>
     <p>Built by Eaxy Platforms Limited (Eaxy), UnitGlad is an all-in-one technology ecosystem verifying legitimate startups, connecting them with trusted investors, and enabling seamless online business globally.</p>
-   <div class="cta-group" id="download">
-    <a href="https://github.com/eaxyltd/eaxyplatforms-site/releases/latest/download/UnitGlad.apk" target="_blank" class="btn-primary">Download UnitGlad Android APK (124MB)</a>
-    <a href="mailto:unitglad@eaxyplatforms.site" class="btn-secondary">Contact Founder</a>
-</div>
+    <div class="cta-group" id="download">
+        <a href="https://github.com/eaxyltd/eaxyplatforms-site/releases/latest/download/UnitGlad.apk" target="_blank" class="btn-primary">Download UnitGlad Android APK (124MB)</a>
+        <a href="mailto:unitglad@eaxyplatforms.site" class="btn-secondary">Contact Founder</a>
+    </div>
+</section>
+
+<!-- === ROTATING APP SHOWCASE SECTION === -->
+<section class="showcase-section" id="app-showcase">
+    <span class="showcase-pill">Inside UnitGlad</span>
+    <h2>Explore Every Screen of UnitGlad</h2>
+    <p class="showcase-subtitle">Swipe, click, or watch the screens rotate to explore Feeds, Reels, Business Discovery, Messaging, and Account Controls.</p>
+
+    <div class="carousel-wrapper" id="carouselWrapper">
+        <button class="carousel-nav carousel-prev" id="prevBtn" aria-label="Previous Screen">&#8249;</button>
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-nav carousel-next" id="nextBtn" aria-label="Next Screen">&#8250;</button>
+    </div>
+
+    <div class="showcase-dots" id="showcaseDots"></div>
 </section>
 
 <section class="section">
@@ -168,6 +383,257 @@
         &copy; 2026 Eaxy Platforms Limited. All rights reserved. UnitGlad is a flagship product of Eaxy Platforms Limited.
     </div>
 </footer>
+
+<script>
+(function () {
+    const screens = [
+        {
+            tag: "Feeds",
+            title: "Global News & Real-Time Feeds",
+            desc: "Follow breaking world news, business updates, and daily community posts in one clean feed."
+        },
+        {
+            tag: "Feeds",
+            title: "Community Life & Investor Insights",
+            desc: "Stay connected with people, startup founders, and investors sharing life and market stories."
+        },
+        {
+            tag: "Reels",
+            title: "Business, Startups & Creator Reels",
+            desc: "Watch engaging short videos covering business, entertainment, startup tech, investors, and content creators."
+        },
+        {
+            tag: "Discover",
+            title: "Discover the Business Marketplace",
+            desc: "Explore verified businesses, browse product galleries, check listings, and connect with sellers."
+        },
+        {
+            tag: "Product Details",
+            title: "Check Product Prices & Availability",
+            desc: "Inspect exact price per unit, sale type, stock availability, and business location before buying."
+        },
+        {
+            tag: "Contact Seller",
+            title: "One-Tap Business Contact",
+            desc: "Call the seller's business phone number directly or open their website link in seconds."
+        },
+        {
+            tag: "Business Inquiry",
+            title: "Instant Product Inquiry Chat",
+            desc: "Tap Start Chat on any listing to inquire directly with the exact product showcase attached."
+        },
+        {
+            tag: "Friends Chat",
+            title: "Organized Friends & Personal Chats",
+            desc: "Stay in touch with friends and verified connections through text and voice messages."
+        },
+        {
+            tag: "Private Chat",
+            title: "Rich Media Private Messaging",
+            desc: "Send instant texts, voice notes, and photos smoothly inside private conversations."
+        },
+        {
+            tag: "Business Inbox",
+            title: "Dedicated Business Inbox",
+            desc: "Separate your personal chats from business accounts for faster, cleaner customer service."
+        },
+        {
+            tag: "Business Chat",
+            title: "Negotiate & Share Media Securely",
+            desc: "Exchange attached product photos and communicate directly with verified business accounts."
+        },
+        {
+            tag: "Unread Filter",
+            title: "Smart Unread Message Filtering",
+            desc: "Quickly filter unread chats so you never miss an urgent buyer or friend message."
+        },
+        {
+            tag: "Profile",
+            title: "Verified Profile & Creator Hub",
+            desc: "Showcase your verified badge, bio, follower stats, posts, and reels in one place."
+        },
+        {
+            tag: "Menu & Settings",
+            title: "Analytics, Badge & Account Controls",
+            desc: "Manage analytics, favourites, verified badge, account switching, language, and privacy."
+        },
+        {
+            tag: "Dark Mode",
+            title: "Sleek Dark Mode Experience",
+            desc: "Switch effortlessly between Light and Dark Mode for comfortable day and night viewing."
+        }
+    ];
+
+    const track = document.getElementById("carouselTrack");
+    const dotsContainer = document.getElementById("showcaseDots");
+    const wrapper = document.getElementById("carouselWrapper");
+
+    let currentIndex = 0;
+    const total = screens.length;
+    let autoTimer = null;
+
+    screens.forEach((item, index) => {
+        const num = index + 1;
+        const slide = document.createElement("div");
+        slide.className = "carousel-slide";
+
+        const frame = document.createElement("div");
+        frame.className = "slide-frame";
+
+        const stepBadge = document.createElement("span");
+        stepBadge.className = "slide-step";
+        stepBadge.textContent = `${num} / ${total}`;
+
+        const img = document.createElement("img");
+        img.src = `images/screen${num}.png`;
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.onerror = function () {
+            if (!this.dataset.fb) {
+                this.dataset.fb = "1";
+                this.src = `images/${num}.png`;
+            } else if (this.dataset.fb === "1") {
+                this.dataset.fb = "2";
+                this.src = `images/screen${num}.jpg`;
+            } else if (this.dataset.fb === "2") {
+                this.dataset.fb = "3";
+                this.src = `images/${num}.jpg`;
+            }
+        };
+
+        const overlay = document.createElement("div");
+        overlay.className = "slide-overlay";
+        overlay.innerHTML = `
+            <span class="slide-tag">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+        `;
+
+        frame.appendChild(stepBadge);
+        frame.appendChild(img);
+        frame.appendChild(overlay);
+        slide.appendChild(frame);
+
+        slide.addEventListener("click", () => {
+            currentIndex = index;
+            updateCarousel();
+            restartAutoPlay();
+        });
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.className = "showcase-dot";
+        dot.setAttribute("aria-label", `Go to screen ${num}`);
+        dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateCarousel();
+            restartAutoPlay();
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    const slides = track.querySelectorAll(".carousel-slide");
+    const dots = dotsContainer.querySelectorAll(".showcase-dot");
+
+    function updateCarousel() {
+        const isMobile = window.innerWidth <= 768;
+        const step1 = isMobile ? 135 : 235;
+        const step2 = isMobile ? 225 : 415;
+
+        slides.forEach((slide, i) => {
+            let offset = i - currentIndex;
+            if (offset > Math.floor(total / 2)) offset -= total;
+            if (offset < -Math.floor(total / 2)) offset += total;
+
+            slide.classList.toggle("is-active", offset === 0);
+
+            if (offset === 0) {
+                slide.style.transform = "translateX(0px) scale(1) rotateY(0deg)";
+                slide.style.opacity = "1";
+                slide.style.zIndex = "10";
+                slide.style.pointerEvents = "auto";
+            } else if (offset === 1 || offset === -1) {
+                const dir = offset;
+                slide.style.transform = `translateX(${dir * step1}px) scale(0.83) rotateY(${-dir * 18}deg)`;
+                slide.style.opacity = "0.75";
+                slide.style.zIndex = "7";
+                slide.style.pointerEvents = "auto";
+            } else if (offset === 2 || offset === -2) {
+                const dir = offset > 0 ? 1 : -1;
+                slide.style.transform = `translateX(${dir * step2}px) scale(0.67) rotateY(${-dir * 28}deg)`;
+                slide.style.opacity = isMobile ? "0" : "0.4";
+                slide.style.zIndex = "4";
+                slide.style.pointerEvents = isMobile ? "none" : "auto";
+            } else {
+                const dir = offset > 0 ? 1 : -1;
+                slide.style.transform = `translateX(${dir * (step2 + 120)}px) scale(0.5)`;
+                slide.style.opacity = "0";
+                slide.style.zIndex = "1";
+                slide.style.pointerEvents = "none";
+            }
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentIndex);
+        });
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % total;
+        updateCarousel();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + total) % total;
+        updateCarousel();
+    }
+
+    function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(nextSlide, 4500);
+    }
+
+    function stopAutoPlay() {
+        if (autoTimer) clearInterval(autoTimer);
+    }
+
+    function restartAutoPlay() {
+        stopAutoPlay();
+        startAutoPlay();
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+        nextSlide();
+        restartAutoPlay();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+        prevSlide();
+        restartAutoPlay();
+    });
+
+    wrapper.addEventListener("mouseenter", stopAutoPlay);
+    wrapper.addEventListener("mouseleave", startAutoPlay);
+
+    let touchStartX = 0;
+    wrapper.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoPlay();
+    }, { passive: true });
+
+    wrapper.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (diff < -40) nextSlide();
+        else if (diff > 40) prevSlide();
+        startAutoPlay();
+    }, { passive: true });
+
+    window.addEventListener("resize", updateCarousel);
+
+    updateCarousel();
+    startAutoPlay();
+})();
+</script>
 
 </body>
 </html>
